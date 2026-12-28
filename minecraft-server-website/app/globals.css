@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --font-display: var(--font-pixel), monospace;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-gold: var(--gold);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+}
+
+:root {
+  --background: #17130f;
+  --foreground: #f3ebe0;
+  --card: #221c16;
+  --card-foreground: #f3ebe0;
+  --popover: #221c16;
+  --popover-foreground: #f3ebe0;
+  --primary: #e8731c;
+  --primary-foreground: #17130f;
+  --secondary: #2d2620;
+  --secondary-foreground: #f3ebe0;
+  --muted: #2d2620;
+  --muted-foreground: #b3a797;
+  --accent: #6cbb3c;
+  --accent-foreground: #17130f;
+  --gold: #f2c14e;
+  --destructive: #d9472b;
+  --border: #3a3129;
+  --input: #3a3129;
+  --ring: #e8731c;
+  --radius: 0.25rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+@utility pixel-shadow {
+  box-shadow:
+    inset -4px -4px 0 0 rgb(0 0 0 / 0.35),
+    inset 4px 4px 0 0 rgb(255 255 255 / 0.18);
+}
+
+@utility pixel-press {
+  &:active {
+    box-shadow:
+      inset 4px 4px 0 0 rgb(0 0 0 / 0.35),
+      inset -4px -4px 0 0 rgb(255 255 255 / 0.1);
+  }
+}
